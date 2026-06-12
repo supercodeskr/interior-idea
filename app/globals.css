@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f4efe8; /* Creamy off-white from client site */
+  --color-foreground: #222222;
+  --color-brand-red: #582128; /* Burgundy logo color */
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.font-serif {
+  font-family: var(--font-playfair), serif;
+}
+
+.font-sans {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* --- PREMIUM DOOR ANIMATION --- */
+.curtain-container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  pointer-events: none;
+}
+
+.door-panel {
+  width: 50%;
+  height: 100%;
+  background-color: var(--color-brand-red);
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(212, 175, 55, 0.08) 15px, rgba(212, 175, 55, 0.08) 30px);
+  position: relative;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  transition-delay: 1.2s; /* Wait for handle to rotate */
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.6);
+}
+
+.door-left {
+  transform-origin: left;
+  border-right: 4px solid #D4AF37; /* Gold trim */
+}
+
+.door-right {
+  transform-origin: right;
+  border-left: 4px solid #D4AF37; /* Gold trim */
+}
+
+/* The central handle container */
+.door-handle-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 101;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease, transform 1s ease;
+  transition-delay: 1.2s; /* Fade and scale out as doors open */
+}
+
+/* The rotating golden handle */
+.door-handle {
+  width: 90px;
+  height: 24px;
+  background: linear-gradient(135deg, #F9F295, #E0AA3E, #B8860B);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6), inset 0 2px 6px rgba(255,255,255,0.6);
+  position: relative;
+  transform-origin: center;
+  animation: rotateHandle 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+/* The circular base of the handle */
+.door-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle, #F9F295, #B8860B);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.4);
+}
+
+@keyframes rotateHandle {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(90deg); }
+}
+
+/* Open states triggered by adding class to body */
+.doors-open .door-left {
+  transform: translateX(-100%);
+}
+
+.doors-open .door-right {
+  transform: translateX(100%);
+}
+
+.doors-open .door-handle-container {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* Content fade in */
+.content-fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease-in forwards;
+  animation-delay: 1.5s;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar for the table in Light Mode */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}

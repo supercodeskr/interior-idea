@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F7F3EC">
+<title>HaksFurn — Collection 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EC; --bg2:#F1EADD; --card:#FFFFFF; --ink:#23201C; --ink2:#4A443C;
+  --muted:#867C6E; --line:#E8E0D2; --line2:#DDD3C2;
+  --accent:#8A2E3D; --accent-soft:#F3E3E2; --accent-ink:#6E2230;
+  --brass:#9A7B3F; --brass-soft:#F1E9D6; --green:#34433A; --green-soft:#E6ECE5;
+  --shadow:0 1px 2px rgba(50,40,30,.04),0 8px 24px rgba(50,40,30,.06);
+  --shadow-lg:0 -2px 12px rgba(50,40,30,.05),0 -12px 40px rgba(50,40,30,.12);
+  --r:16px; --r-sm:11px;
+  --maxw:480px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  padding-bottom:96px;
+}
+.wrap{max-width:var(--maxw);width:100%;margin:0 auto;position:relative;min-height:100vh;background:var(--bg);overflow-x:hidden;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+svg{display:block;flex:none}
+.mono{font-family:'DM Mono',monospace;font-feature-settings:"tnum"}
+::-webkit-scrollbar{display:none}
+
+/* ===== Top App Bar ===== */
+.appbar{
+  position:sticky;top:0;z-index:40;background:rgba(247,243,236,.86);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.appbar-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 16px}
+.brandmark{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.logo span{font-family:'Fraunces';color:#fff;font-weight:600;font-size:18px;line-height:1}
+.brandtxt{min-width:0}
+.brandtxt b{font-family:'Fraunces';font-weight:600;font-size:15px;letter-spacing:.2px;display:block;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandtxt small{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;font-weight:600}
+.ab-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.iconbtn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--ink2);background:transparent;transition:.18s}
+.iconbtn:active{transform:scale(.92);background:var(--bg2)}
+.priceflag{font-size:10px;font-weight:700;color:var(--brass);background:var(--brass-soft);padding:3px 7px;border-radius:20px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+
+/* ===== Hero ===== */
+.hero{padding:20px 18px 14px;position:relative;overflow:hidden}
+.selvedge{position:absolute;top:0;left:0;right:0;height:5px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 18px);opacity:.5}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Fraunces';font-weight:600;font-size:28px;line-height:1.05;letter-spacing:-.4px;margin:0 0 8px}
+.hero h1 i{font-style:italic;color:var(--accent);font-weight:500}
+.slogan{font-size:13px;color:var(--ink2);line-height:1.5;margin:0;font-weight:500;font-style:italic}
+.hero p{margin:0;color:var(--ink2);font-size:13.5px;line-height:1.5;max-width:90%}
+.hero-stats{display:flex;gap:18px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+.stat b{font-family:'Fraunces';font-weight:600;font-size:19px;display:block;line-height:1}
+.stat small{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.stat .sub{color:var(--accent)}
+
+/* ===== Search ===== */
+.searchwrap{padding:4px 16px 12px;position:sticky;top:60px;z-index:30;background:linear-gradient(var(--bg) 72%,transparent)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:13px;padding:11px 13px;box-shadow:var(--shadow);transition:.2s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search input{border:none;outline:none;background:none;flex:1;font-size:14.5px;color:var(--ink);font-weight:500}
+.search input::placeholder{color:var(--muted)}
+.search .clr{color:var(--muted);display:none}
+.search.has .clr{display:grid;place-items:center}
+
+/* ===== Chips ===== */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 14px;scroll-snap-type:x proximity}
+.chip{scroll-snap-align:start;white-space:nowrap;border:1px solid var(--line2);background:var(--card);
+  padding:8px 14px;border-radius:22px;font-size:12.5px;font-weight:600;color:var(--ink2);
+  display:flex;align-items:center;gap:7px;transition:.16s;flex:none}
+.chip .ct{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--bg2);padding:1px 6px;border-radius:10px;min-width:18px;text-align:center}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on .ct{background:rgba(255,255,255,.18);color:#fff}
+
+/* ===== Toolbar ===== */
+.toolbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px 12px;gap:10px}
+.toolbar .res{font-size:12px;color:var(--muted);font-weight:600}
+.toolbar .res b{color:var(--ink);font-family:'DM Mono'}
+.sortbtn{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink2);
+  border:1px solid var(--line2);background:var(--card);padding:7px 11px;border-radius:10px;transition:.15s}
+.sortbtn:active{transform:scale(.96)}
+
+/* ===== Grid ===== */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 16px 20px}
+.cardwrap{opacity:0;transform:translateY(8px);animation:rise .4s forwards;min-width:0}
+@keyframes rise{to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;
+  display:flex;flex-direction:column;height:100%;position:relative;transition:.2s;overflow:hidden;min-width:0;max-width:100%}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 24px rgba(138,46,61,.12)}
+.card .toptag{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}
+.cat-tag{font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--green);
+  background:var(--green-soft);padding:3px 7px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:108px}
+.cat-tag.up{color:var(--accent);background:var(--accent-soft)}
+.selflag{width:20px;height:20px;border-radius:50%;background:var(--accent);display:none;place-items:center;flex:none}
+.card.sel .selflag{display:grid}
+.card h3{font-family:'Fraunces';font-weight:600;font-size:18px;line-height:1.08;margin:0 0 3px;letter-spacing:-.2px;overflow-wrap:anywhere}
+.card .desc{font-size:11px;color:var(--ink2);line-height:1.35;font-weight:500;margin-bottom:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+.card .meta{display:flex;align-items:center;gap:9px;margin:8px 0 11px;font-size:10.5px;color:var(--muted);font-weight:600}
+.card .meta span{display:flex;align-items:center;gap:3px}
+.card .priceline{margin-top:auto;display:flex;align-items:baseline;gap:4px}
+.card .price{font-family:'DM Mono';font-weight:500;font-size:19px;color:var(--ink);letter-spacing:-.5px}
+.card .punit{font-size:10.5px;color:var(--muted);font-weight:600}
+.card .dp{font-size:10px;color:var(--brass);font-weight:700;margin-top:1px}
+.addrow{margin-top:11px}
+.addbtn{width:100%;height:38px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:.16s}
+.addbtn:active{transform:scale(.96)}
+/* stepper */
+.stepper{display:none;align-items:center;justify-content:space-between;height:38px;border-radius:10px;
+  background:var(--accent);padding:0 5px;animation:pop .25s}
+.card.sel .addbtn{display:none}
+.card.sel .stepper{display:flex}
+@keyframes pop{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.stepper button{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;transition:.12s}
+.stepper button:active{transform:scale(.85);background:rgba(255,255,255,.3)}
+.stepper .qty{color:#fff;font-family:'DM Mono';font-weight:500;font-size:14px;text-align:center}
+.stepper .qty b{font-size:15px}.stepper .qty small{font-size:9.5px;opacity:.8;display:block;margin-top:-2px;letter-spacing:.5px}
+
+/* ===== Floating Quote Ribbon ===== */
+.ribbon{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(130%);transition:transform .34s cubic-bezier(.4,1.3,.5,1)}
+.ribbon.show{transform:none}
+.ribbon-in{max-width:calc(var(--maxw) - 0px);margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;
+  padding:11px 13px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 34px rgba(35,32,28,.34)}
+.rb-ic{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none;position:relative}
+.rb-badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--accent);
+  color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--ink)}
+.rb-txt{flex:1;min-width:0}
+.rb-txt small{font-size:10.5px;color:rgba(255,255,255,.62);text-transform:uppercase;letter-spacing:.7px;font-weight:600;display:block}
+.rb-txt b{font-family:'DM Mono';font-weight:500;font-size:19px;letter-spacing:-.5px;display:block;line-height:1.15}
+.rb-go{background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:11px;display:flex;align-items:center;gap:7px;transition:.15s;flex:none}
+.rb-go:active{transform:scale(.95)}
+
+/* ===== Sheets ===== */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(35,32,28,.46);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.28s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:51;max-width:var(--maxw);margin:0 auto;
+  background:var(--bg);border-radius:24px 24px 0 0;box-shadow:var(--shadow-lg);
+  transform:translateY(100%);transition:transform .36s cubic-bezier(.32,.9,.3,1), bottom .2s ease;
+  max-height:calc(92vh - var(--kb,0px));display:flex;flex-direction:column}
+.sheet.show{transform:none}
+.grab{width:38px;height:4px;border-radius:3px;background:var(--line2);margin:9px auto 0}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:12px 18px 12px}
+.sheet-head h2{font-family:'Fraunces';font-weight:600;font-size:21px;margin:0;flex:1}
+.sheet-body{overflow-y:auto;padding:0 16px;flex:1}
+.sheet-foot{padding:13px 16px calc(15px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.txtbtn{font-size:12px;font-weight:700;color:var(--accent);padding:6px 9px;border-radius:8px}
+.txtbtn:active{background:var(--accent-soft)}
+
+/* line items */
+.field{margin-bottom:13px}
+.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px}
+.field input{width:100%;border:1px solid var(--line2);background:var(--card);border-radius:11px;padding:12px 13px;font-size:14.5px;font-weight:600;color:var(--ink);outline:none;transition:.18s}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.li{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px;animation:rise .3s}
+.li-main{flex:1;min-width:0}
+.li-main b{font-family:'Fraunces';font-weight:600;font-size:15px;display:block;line-height:1.1}
+.li-main small{font-size:10.5px;color:var(--muted);font-weight:600}
+.li-main .lt{font-family:'DM Mono';font-size:12px;color:var(--accent-ink);font-weight:500;margin-top:2px}
+.mini-step{display:flex;align-items:center;gap:0;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex:none}
+.mini-step button{width:30px;height:30px;display:grid;place-items:center;color:var(--ink2);background:var(--card)}
+.mini-step button:active{background:var(--bg2)}
+.mini-step .v{min-width:34px;text-align:center;font-family:'DM Mono';font-size:13px;font-weight:500;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.li-rm{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none}
+.li-rm:active{background:var(--accent-soft);color:var(--accent)}
+.empty{text-align:center;padding:46px 24px;color:var(--muted)}
+.empty .ec{width:60px;height:60px;border-radius:18px;background:var(--bg2);display:grid;place-items:center;margin:0 auto 14px;color:var(--line2)}
+.empty b{font-family:'Fraunces';font-weight:600;font-size:18px;color:var(--ink);display:block;margin-bottom:4px}
+.empty p{font-size:13px;margin:0;line-height:1.5}
+
+/* discount control */
+.box{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:11px}
+.box-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.box-top b{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.seg{display:flex;background:var(--bg2);border-radius:9px;padding:3px;gap:3px}
+.seg button{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:700;color:var(--muted);transition:.15s}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.disc-in{display:flex;align-items:center;gap:9px}
+.disc-in .pfx{width:42px;height:46px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none;font-weight:800;font-family:'DM Mono'}
+.disc-in input{flex:1;border:1px solid var(--line2);background:var(--card);border-radius:11px;padding:12px 13px;font-size:16px;font-weight:700;font-family:'DM Mono';color:var(--ink);outline:none;width:100%}
+.disc-in input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.quickrow{display:flex;gap:6px;margin-top:10px}
+.quickrow button{flex:1;padding:7px;border-radius:8px;border:1px solid var(--line2);font-size:12px;font-weight:700;color:var(--ink2);background:var(--card)}
+.quickrow button:active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.toggle{display:flex;align-items:center;justify-content:space-between}
+.sw{width:46px;height:27px;border-radius:20px;background:var(--line2);position:relative;transition:.2s;flex:none}
+.sw.on{background:var(--accent)}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.22s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on::after{transform:translateX(19px)}
+
+/* summary */
+.summary{background:var(--ink);color:#fff;border-radius:16px;padding:15px;margin:4px 0 6px}
+.sr{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin-bottom:9px;color:rgba(255,255,255,.78);font-weight:600}
+.sr .v{font-family:'DM Mono';font-weight:500;color:#fff}
+.sr.disc .v{color:#F2B8B0}
+.sr.tot{margin:11px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:#fff;font-weight:700;align-items:baseline}
+.sr.tot .v{font-size:26px;letter-spacing:-1px}
+.sr.tot .v small{font-size:13px;opacity:.6}
+.savepill{font-size:10.5px;color:#F2B8B0;font-weight:700;background:rgba(242,184,176,.14);padding:2px 8px;border-radius:20px}
+
+.wa-btn{width:100%;height:54px;border-radius:14px;background:#1FA855;color:#fff;font-size:15.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:10px;transition:.16s;box-shadow:0 8px 22px rgba(31,168,85,.32)}
+.wa-btn:active{transform:scale(.98)}
+.wa-btn:disabled{background:var(--line2);color:var(--muted);box-shadow:none}
+.foot-note{text-align:center;font-size:11px;color:var(--muted);margin-top:9px;font-weight:500}
+
+/* settings rows */
+.set-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set-row .si{width:40px;height:40px;border-radius:11px;background:var(--bg2);display:grid;place-items:center;color:var(--accent);flex:none}
+.set-row .st{flex:1}
+.set-row .st b{font-size:13.5px;font-weight:700;display:block}
+.set-row .st small{font-size:11.5px;color:var(--muted)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:108px;transform:translate(-50%,20px);z-index:60;background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;
+  opacity:0;pointer-events:none;transition:.28s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90%}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{color:#7BE0A0}
+
+/* signature footer */
+.signature{text-align:center;padding:14px 24px 30px}
+.sig-rule{width:46px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 11px);opacity:.55;margin:0 auto 16px}
+.sig-mark{display:flex;align-items:center;justify-content:center;gap:11px}
+.sig-fancy{font-family:'Fraunces';font-style:italic;font-weight:600;font-size:25px;color:var(--accent);letter-spacing:-.3px}
+.sig-dot{width:5px;height:5px;border-radius:50%;background:var(--brass)}
+.sig-cart{font-family:'Plus Jakarta Sans';font-weight:800;font-size:14px;letter-spacing:3px;color:var(--ink)}
+.sig-tag{margin:7px 0 0;font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;font-weight:600}
+.sig-credit{margin:14px 0 0;font-size:12px;color:var(--ink2);font-weight:500}
+.sig-credit b{font-weight:700;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- App bar -->
+  <header class="appbar">
+    <div class="appbar-in">
+      <div class="brandmark">
+        <div class="logo"><span>H</span></div>
+        <div class="brandtxt">
+          <b id="brandName">HaksFurn</b>
+          <small>Collection 2026</small>
+        </div>
+      </div>
+      <div class="ab-actions">
+        <button class="iconbtn" id="openSettings" aria-label="Settings">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>A Product By Team Haresh Kawedia</span>
+    <h1>Designers Resource <i>Textile Pvt. Ltd.</i></h1>
+    <p class="slogan">Curating India's finest drapery, sheers, silks, upholstery &amp; wallcoverings — one catalogue at a time.</p>
+    <div class="hero-stats">
+      <div class="stat"><b id="stTotal">82</b><small>Catalogues</small></div>
+      <div class="stat"><b>9</b><small>Collections</small></div>
+      <div class="stat"><b class="sub mono" id="stRange">₹290+</b><small>per catalogue</small></div>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <div class="searchwrap">
+    <div class="search" id="searchBox">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="search" placeholder="Search Atlas, velvet, linen, silk…" autocomplete="off">
+      <button class="clr" id="clearSearch" aria-label="Clear"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+
+  <!-- Chips -->
+  <div class="chips" id="chips"></div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="res"><b id="resCount">82</b> catalogues shown</div>
+    <button class="sortbtn" id="sortBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg>
+      <span id="sortLabel">Featured</span>
+    </button>
+  </div>
+
+  <!-- Grid -->
+  <main class="grid" id="grid"></main>
+
+  <!-- Signature -->
+  <footer class="signature">
+    <div class="sig-rule"></div>
+    <div class="sig-mark">
+      <span class="sig-fancy">HaksFurn</span>
+      <span class="sig-dot"></span>
+      <span class="sig-cart">HAKS&nbsp;CART</span>
+    </div>
+    <p class="sig-tag">The live furnishings quoting studio</p>
+    <p class="sig-credit">Designed &amp; developed by <b>Haresh Kawedia</b></p>
+  </footer>
+
+</div>
+
+<!-- Floating Quote Ribbon -->
+<div class="ribbon" id="ribbon">
+  <div class="ribbon-in">
+    <div class="rb-ic">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="rb-badge" id="rbCount">0</span>
+    </div>
+    <div class="rb-txt">
+      <small>Quote subtotal</small>
+      <b class="mono" id="rbTotal">₹0</b>
+    </div>
+    <button class="rb-go" id="openQuote">
+      View quote
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- Quote Sheet -->
+<section class="sheet" id="quoteSheet" aria-label="Your quote">
+  <div class="grab"></div>
+  <div class="sheet-head">
+    <h2>Your selection</h2>
+    <button class="txtbtn" id="clearAll">Clear all</button>
+    <button class="iconbtn" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="sheet-body" id="quoteBody">
+    <div class="field" id="clientField">
+      <label>Client / Site name <span style="color:var(--line2);font-weight:600">(optional)</span></label>
+      <input id="clientName" type="text" placeholder="e.g. Mehta Residence, Bandra">
+    </div>
+    <div id="lineItems"></div>
+
+    <div class="box">
+      <div class="box-top">
+        <b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a4 4 0 0 1 0 8h-1"/></svg>Discount</b>
+        <div class="seg" id="discSeg">
+          <button data-mode="pct" class="on">Percent %</button>
+          <button data-mode="amt">Amount ₹</button>
+        </div>
+      </div>
+      <div class="disc-in">
+        <div class="pfx" id="discPfx">%</div>
+        <input id="discInput" type="number" inputmode="decimal" min="0" placeholder="0" value="">
+      </div>
+      <div class="quickrow" id="quickPct">
+        <button data-q="5">5%</button><button data-q="10">10%</button><button data-q="15">15%</button><button data-q="20">20%</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="toggle">
+        <b style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Add GST (5%)
+        </b>
+        <div class="sw" id="gstSw"></div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="sr"><span>Subtotal</span><span class="v mono" id="sumSub">₹0</span></div>
+      <div class="sr disc" id="sumDiscRow" style="display:none"><span id="sumDiscLbl">Discount</span><span class="v mono" id="sumDisc">−₹0</span></div>
+      <div class="sr" id="sumGstRow" style="display:none"><span>GST (5%)</span><span class="v mono" id="sumGst">+₹0</span></div>
+      <div class="sr tot"><span>Grand total<br><span class="savepill" id="savePill" style="display:none"></span></span><span class="v mono" id="sumTotal">₹0</span></div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="wa-btn" id="shareWa" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.83-1.32l-.35-.2-3.59.94.96-3.5-.23-.36a9.46 9.46 0 0 1-1.45-5.05c0-5.24 4.27-9.5 9.51-9.5 2.54 0 4.93.99 6.72 2.79a9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.5-9.5 9.5zm8.08-17.58A11.42 11.42 0 0 0 12.05.5C5.8.5.72 5.58.72 11.83c0 2 .52 3.95 1.52 5.67L.63 23.5l6.13-1.6a11.3 11.3 0 0 0 5.29 1.35h.01c6.24 0 11.32-5.08 11.33-11.33a11.27 11.27 0 0 0-3.32-8.02z"/></svg>
+      <span id="waLabel">Share quote on WhatsApp</span>
+    </button>
+    <div class="foot-note">Sends the full selection to your saved number · GST extra as per note · <b style="color:var(--ink2)">HAKS CART</b></div>
+  </div>
+</section>
+
+<!-- Sort Sheet -->
+<section class="sheet" id="sortSheet" aria-label="Sort">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2>Sort catalogues</h2><button class="iconbtn" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="sheet-body" style="padding-bottom:24px" id="sortOpts"></div>
+</section>
+
+<!-- Settings Sheet -->
+<section class="sheet" id="settingsSheet" aria-label="Settings">
+  <div class="grab"></div>
+  <div class="sheet-head"><h2>Booth settings</h2><button class="iconbtn" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="sheet-body" style="padding-bottom:24px">
+    <div class="field">
+      <label>Your WhatsApp number (with country code)</label>
+      <input id="setWa" type="tel" inputmode="tel" placeholder="91XXXXXXXXXX">
+    </div>
+    <div class="field">
+      <label>Brand name shown on quote</label>
+      <input id="setBrand" type="text" placeholder="Designers Resource Textile Pvt. Ltd.">
+    </div>
+    <button class="wa-btn" id="saveSettings" style="background:var(--ink);box-shadow:none;margin-top:6px">Save settings</button>
+    <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;margin-top:14px">
+      Settings are stored on this device only. Every quote a visitor builds is sent straight to your saved WhatsApp number.
+    </p>
+  </div>
+</section>
+
+<div class="toast" id="toast"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="toastMsg">Added</span></div>
+
+<script>
+const PRODUCTS = [{"id":1,"name":"Atlas","desc":"Silk Look","use":"Drapery Plains","width":"54\"","dp":145,"rrp":290,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":2,"name":"Titan","desc":"100% Polyester","use":"Drapery Plains","width":"54\"","dp":190,"rrp":380,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":3,"name":"Aviana","desc":"Yarn Dyed/P.Dupion","use":"Drapery Plains","width":"54\"","dp":295,"rrp":590,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":4,"name":"Avon","desc":"Matty","use":"Drapery Plains","width":"54\"","dp":330,"rrp":660,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":5,"name":"Camry","desc":"Plain Velvet","use":"Drapery Plains","width":"54\"","dp":330,"rrp":660,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":6,"name":"Topaz","desc":"Khadi Silk","use":"Drapery Plains","width":"54\"","dp":350,"rrp":700,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":7,"name":"Madrid","desc":"Bhagalpur Silk","use":"Drapery Plains","width":"54\"","dp":350,"rrp":700,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":8,"name":"Safari","desc":"Mat Finish","use":"Drapery Plains","width":"54\"","dp":415,"rrp":830,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":9,"name":"Linux","desc":"Linen Blend","use":"Drapery Plains","width":"54\"","dp":440,"rrp":880,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":10,"name":"Malta","desc":"Silk Look Blend/Yarn Dyed","use":"Drapery Plains","width":"54\"","dp":525,"rrp":1050,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":11,"name":"Cadillac","desc":"Foil Velvet","use":"Drapery Plains","width":"54\"","dp":575,"rrp":1150,"price":1000,"hsn":"54073090","cat":"Drapery Plains"},{"id":12,"name":"Venus","desc":"Ifr/Silk Look/Yarn Dyed","use":"Drapery Plains","width":"54\"","dp":315,"rrp":630,"price":1000,"hsn":"54073090","cat":"Fire Retardant"},{"id":13,"name":"Mercury","desc":"Ifr/Silk Look/Yarn Dyed","use":"Drapery Plains","width":"54\"","dp":475,"rrp":950,"price":1000,"hsn":"54073090","cat":"Fire Retardant"},{"id":14,"name":"Rio","desc":"Ifr/Yarn Dyed","use":"Drapery Plains","width":"54\"","dp":475,"rrp":950,"price":1000,"hsn":"54073090","cat":"Fire Retardant"},{"id":15,"name":"Zeenat","desc":"Ifr Satin Texture","use":"Drapery Satins","width":"54\"","dp":495,"rrp":990,"price":1000,"hsn":"54073090","cat":"Drapery Satins"},{"id":16,"name":"Minar","desc":"High Density Satin","use":"Drapery Satins","width":"54\"","dp":475,"rrp":950,"price":1000,"hsn":"54073090","cat":"Drapery Satins"},{"id":17,"name":"Fizza","desc":"Embossed Satin","use":"Drapery Satins","width":"54\"","dp":495,"rrp":990,"price":1000,"hsn":"54073090","cat":"Drapery Satins"},{"id":18,"name":"Zoya","desc":"Cotton Satin","use":"Drapery Satins","width":"54\"","dp":525,"rrp":1050,"price":1000,"hsn":"54073090","cat":"Drapery Satins"},{"id":19,"name":"Vatican","desc":"Silk Fabric","use":"Drapery Satins","width":"54\"","dp":2000,"rrp":4000,"price":2500,"hsn":"55152130","cat":"Drapery Satins"},{"id":20,"name":"Nicolas","desc":"Natural Fiber/Cotton","use":"Drapery Plains","width":"54\"","dp":330,"rrp":660,"price":1000,"hsn":"52094190","cat":"Naturals"},{"id":21,"name":"Kremlin","desc":"100% Cotton","use":"Drapery Plains","width":"54\"","dp":395,"rrp":790,"price":1000,"hsn":"52094190","cat":"Naturals"},{"id":22,"name":"Neon","desc":"Bedford","use":"Drapery Plains","width":"54\"","dp":475,"rrp":950,"price":1000,"hsn":"54073090","cat":"Naturals"},{"id":23,"name":"Trinity","desc":"Natural Fiber/Cotton/Yarn Dyed","use":"Drapery Plains","width":"54\"","dp":595,"rrp":1190,"price":1000,"hsn":"52094190","cat":"Naturals"},{"id":25,"name":"Linum","desc":"100% Linen","use":"Drapery Plains","width":"54\"","dp":1050,"rrp":2100,"price":1500,"hsn":"53091910","cat":"Naturals"},{"id":26,"name":"Inox","desc":"100% Linen/Yard Dyed","use":"Drapery Plains","width":"54\"","dp":1275,"rrp":2550,"price":1500,"hsn":"53091910","cat":"Naturals"},{"id":27,"name":"Ajmer","desc":"100% Silk Fabric","use":"Drapery Plains","width":"44\"","dp":1125,"rrp":2250,"price":2500,"hsn":"50072090","cat":"Silk Drapery"},{"id":28,"name":"Fiona","desc":"Silk Rich Fabric","use":"Drapery Plains","width":"54\"","dp":1250,"rrp":2500,"price":2500,"hsn":"50072090","cat":"Silk Drapery"},{"id":29,"name":"Thar","desc":"Tussar Silk-100% Silk","use":"Drapery Plains","width":"54\"","dp":1850,"rrp":3700,"price":2500,"hsn":"50072090","cat":"Silk Drapery"},{"id":30,"name":"Agra","desc":"Indian Dupion Silk-100% Silk","use":"Drapery Plains","width":"54\"","dp":1850,"rrp":3700,"price":2500,"hsn":"50072090","cat":"Silk Drapery"},{"id":31,"name":"Oceana","desc":"Chinese Dupion Silk-100% Silk","use":"Drapery Plains","width":"54\"","dp":2050,"rrp":4100,"price":2500,"hsn":"50072090","cat":"Silk Drapery"},{"id":32,"name":"Everest","desc":"100% Silk Fabric","use":"Drapery Plains","width":"54\"","dp":2550,"rrp":5100,"price":2500,"hsn":"50072090","cat":"Silk Drapery"},{"id":33,"name":"Classic Sheer","desc":"Crystal","use":"Drapery Sheers","width":"54\"","dp":160,"rrp":320,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":36,"name":"Zaira","desc":"Sheer Drapery","use":"Drapery Sheers","width":"54\"","dp":200,"rrp":400,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":37,"name":"Diva","desc":"Sheer Curtain Fabric","use":"Drapery Sheers","width":"54\"","dp":200,"rrp":400,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":38,"name":"Mars","desc":"Single Width Sheer/Heavy Linen Look","use":"Drapery Sheers","width":"54\"","dp":260,"rrp":520,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":39,"name":"Tara(Plain)","desc":"100% Polyester","use":"Drapery Sheers","width":"118\"","dp":275,"rrp":550,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":41,"name":"Shalimar","desc":"Single Width/Jacq Sheer/ Silk Look","use":"Drapery Sheers","width":"54\"","dp":525,"rrp":1050,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":42,"name":"Zara","desc":"Wider Width Sheer Fabrics/Linen Look","use":"Drapery Sheers","width":"118\"","dp":525,"rrp":1050,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":43,"name":"Elegance","desc":"Imported Sheer Curtain Fabric","use":"Drapery Sheers","width":"118\"","dp":695,"rrp":1390,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":44,"name":"Sparkle","desc":"Imported/Wider Width Sheer/Silk Look","use":"Drapery Sheers","width":"110\"","dp":1750,"rrp":3500,"price":2500,"hsn":"54073090","cat":"Sheers"},{"id":45,"name":"Rhine","desc":"100% Polyester","use":"SCRATCH FREE UPHOLSTERY","width":"54\"","dp":295,"rrp":590,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":46,"name":"Nexon","desc":"Export Moshi","use":"Upholstery","width":"54\"","dp":370,"rrp":740,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":47,"name":"Deer","desc":"100% Polyester","use":"VELVET UPHOLSTERY","width":"54\"","dp":375,"rrp":750,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":48,"name":"Lexus","desc":"Plain Velvet","use":"Upholstery","width":"54\"","dp":475,"rrp":950,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":49,"name":"Audi","desc":"Plain Chenille Molfino","use":"Upholstery","width":"54\"","dp":490,"rrp":980,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":50,"name":"Benz","desc":"Linen Chenille","use":"Upholstery","width":"54\"","dp":490,"rrp":980,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":51,"name":"Punjab","desc":"100% Polyester","use":"MULTIPURPOSE","width":"54\"","dp":495,"rrp":990,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":52,"name":"Melange","desc":"Imported Upholstery Fabric","use":"Upholstery","width":"54\"","dp":525,"rrp":1050,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":53,"name":"Pablo","desc":"100% Cotton","use":"COTTON DUCK WITH EASY CLEAN","width":"54\"","dp":525,"rrp":1050,"price":1000,"hsn":"52094190","cat":"Upholstery"},{"id":54,"name":"Bentley","desc":"Textured Velvet","use":"Upholstery","width":"54\"","dp":575,"rrp":1150,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":55,"name":"Opulence","desc":"Lindsey,Drift","use":"Upholstery","width":"54\"","dp":575,"rrp":1150,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":56,"name":"Unicorn","desc":"100% Polyester","use":"TEXTURED FABRIC","width":"54\"","dp":595,"rrp":1190,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":57,"name":"Stanley","desc":"100% Polyester","use":"UPHOLSTERY","width":"54\"","dp":595,"rrp":1190,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":58,"name":"Molfino","desc":"100% Polyster","use":"CHENNILE WITH EASY CLEAN","width":"54\"","dp":595,"rrp":1190,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":59,"name":"Opulence","desc":"Tiffany,Rhyolite,Amethyst","use":"Upholstery","width":"54\"","dp":625,"rrp":1250,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":60,"name":"Derby","desc":"Plain Velvet","use":"Upholstery","width":"56\"","dp":660,"rrp":1320,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":61,"name":"Lush","desc":"Boucle Fabric","use":"BOUCLE FABRIC","width":"54\"","dp":675,"rrp":1350,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":62,"name":"Tokyo","desc":"Cotton Linen","use":"MULTIPURPOSE","width":"54\"","dp":1275,"rrp":2550,"price":1000,"hsn":"53091910","cat":"Upholstery"},{"id":63,"name":"Texora","desc":"Textured Fabric","use":"TEXTURED IMPORT FABRIC","width":"54\"","dp":1285,"rrp":2570,"price":1000,"hsn":"54073090","cat":"Upholstery"},{"id":64,"name":"Kikko","desc":"Poly Cotton Line","use":"UPHOLSTERY","width":"54\"","dp":1650,"rrp":3300,"price":2500,"hsn":"54073090","cat":"Upholstery"},{"id":65,"name":"Novah","desc":"Design Collection","use":"JACQUARD DESIGN FABRIC","width":"54\"","dp":425,"rrp":850,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":66,"name":"Conquer","desc":"100% Polyester","use":"JACQUARD DESIGN FABRIC","width":"54\"","dp":445,"rrp":890,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":67,"name":"Aura","desc":"Design Collection","use":"JACQUARD DESIGN FABRIC","width":"54\"","dp":475,"rrp":950,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":68,"name":"Dior","desc":"Design Collection","use":"JACQUARD DESIGN FABRIC","width":"54\"","dp":475,"rrp":950,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":69,"name":"Best Seller","desc":"Design Collection","use":"JACQUARD DESIGN FABRIC","width":"54\"","dp":525,"rrp":1050,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":70,"name":"Zoha","desc":"Design Collection","use":"JACQUARD DESIGN FABRIC","width":"54\"","dp":525,"rrp":1050,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":71,"name":"Linara","desc":"Woodcote,Feather,Gingham,Lerika","use":"MULTI PURPOSE COTTON FABRICS","width":"54\"","dp":575,"rrp":1150,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":73,"name":"Tropical","desc":"Printed/Design Fabrics","use":"DELMAR, STATICE, OTTO, SWIFT","width":"54\"","dp":975,"rrp":1950,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":75,"name":"Vibrance","desc":"Print Fabrics","use":"VARIOUS PRINT","width":"54\"","dp":625,"rrp":1250,"price":2500,"hsn":"52094190","cat":"Design Catalogues"},{"id":76,"name":"Vintage","desc":"Cotton Blends","use":"JACQUARD DESIGN FABRIC","width":"56\"","dp":795,"rrp":1590,"price":2500,"hsn":"54073090","cat":"Design Catalogues"},{"id":77,"name":"Country Iii","desc":"Multi Purpose Cotton Fabrics","use":"MULTI PURPOSE COTTON FABRICS","width":"54\"","dp":850,"rrp":1700,"price":2500,"hsn":"52094190","cat":"Design Catalogues"},{"id":78,"name":"Country","desc":"Multi Purpose Cotton Fabrics","use":"MULTI PURPOSE COTTON FABRICS","width":"54\"","dp":925,"rrp":1850,"price":2500,"hsn":"52094190","cat":"Design Catalogues"},{"id":79,"name":"Country Ii","desc":"Multi Purpose Cotton Fabrics","use":"MULTI PURPOSE COTTON FABRICS","width":"54\"","dp":925,"rrp":1850,"price":2500,"hsn":"52094190","cat":"Design Catalogues"},{"id":80,"name":"Heritage","desc":"Multi Purpose Cotton Fabrics","use":"MULTI PURPOSE COTTON FABRICS","width":"54\"","dp":925,"rrp":1850,"price":2500,"hsn":"52094190","cat":"Design Catalogues"},{"id":81,"name":"Ambience","desc":"Double Width Import Fabric","use":"JACQUARD DRAPERY","width":"54\"","dp":3100,"rrp":6200,"price":5000,"hsn":"54073090","cat":"Design Catalogues"},{"id":82,"name":"Aster","desc":"Olivia,Marissa,Zuri,Olivia,Caprice,Marissa,Glaze,Cruz,Skylar","use":"JACQUARD DESIGN FABRIC","width":"110\"","dp":1750,"rrp":3500,"price":5000,"hsn":"54073090","cat":"Design Catalogues"},{"id":84,"name":"The Garden Edit","desc":"Digital Natural Print Fabric","use":"MULTIPURPOSE FABRIC","width":"54\"","dp":650,"rrp":1300,"price":2500,"hsn":"52094190","cat":"Upcoming"},{"id":85,"name":"Himalayya","desc":"Silk Fabric With Backing","use":"UPHOLSTERY FABRIC","width":"54\"","dp":2750,"rrp":5500,"price":2500,"hsn":"50072090","cat":"Upcoming"},{"id":86,"name":"Platinum","desc":"Velvet Curtain Fabric","use":"WITH WATER REPELLENT FINISH","width":"54\"","dp":250,"rrp":500,"price":1000,"hsn":"54073090","cat":"Upcoming"},{"id":87,"name":"Alcazar","desc":"Embossed Upholstery Velver","use":"UPHOLSTERY","width":"54\"","dp":650,"rrp":1300,"price":1000,"hsn":"54073090","cat":"Upcoming"},{"id":88,"name":"Stark","desc":"Velvet Upholstery","use":"FUR FINISH FABRIC","width":"54\"","dp":375,"rrp":750,"price":1000,"hsn":"54073090","cat":"Upcoming"},{"id":89,"name":"Everest Wall Paper","desc":"Silk Wallpaper","use":"WALL COVERING","width":"54\"","dp":3500,"rrp":7000,"price":5000,"hsn":"6001","cat":"Upcoming"}];
+const CATS = ["Drapery Plains","Fire Retardant","Drapery Satins","Naturals","Silk Drapery","Sheers","Upholstery","Design Catalogues","Upcoming"];
+const CAT_SHORT = {"Drapery Plains":"Plains","Fire Retardant":"Fire-Ret.","Drapery Satins":"Satins","Naturals":"Naturals","Silk Drapery":"Silk","Sheers":"Sheers","Upholstery":"Upholstery","Design Catalogues":"Design","Upcoming":"Upcoming"};
+
+// ---- state ----
+let state = {
+  cat:"All", q:"", sort:"featured",
+  cart:{},            // id -> qty
+  discMode:"pct", discVal:0, gst:false,
+  wa:"918088958263", brand:"Designers Resource Textile Pvt. Ltd.", client:""
+};
+const fmt = n => "₹"+Math.round(n).toLocaleString("en-IN");
+const unitPrice = p => p.price;
+
+// ---- persistence ----
+try{
+  const s = JSON.parse(localStorage.getItem("drtpl2026")||"{}");
+  if(s.wa) state.wa=s.wa; if(s.brand) state.brand=s.brand;
+}catch(e){}
+function persist(){ try{ localStorage.setItem("drtpl2026",JSON.stringify({wa:state.wa,brand:state.brand})); }catch(e){} }
+
+// ---- build chips ----
+const chipsEl = document.getElementById("chips");
+function buildChips(){
+  const counts = {All:PRODUCTS.length};
+  CATS.forEach(c=>counts[c]=PRODUCTS.filter(p=>p.cat===c).length);
+  const all = ["All",...CATS];
+  chipsEl.innerHTML = all.map(c=>`<button class="chip ${c===state.cat?'on':''}" data-cat="${c}">${c==="All"?"All catalogues":(CAT_SHORT[c]||c)}<span class="ct">${counts[c]}</span></button>`).join("");
+  chipsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;buildChips();render();});
+}
+
+// ---- sort options ----
+const SORTS=[["featured","Featured order"],["plh","Price — low to high"],["phl","Price — high to low"],["az","Name A–Z"]];
+document.getElementById("sortOpts").innerHTML = SORTS.map(([k,l])=>`<div class="set-row" data-sort="${k}"><div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg></div><div class="st"><b>${l}</b></div><div class="tick" data-k="${k}" style="color:var(--accent)">${k===state.sort?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':''}</div></div>`).join("");
+document.getElementById("sortOpts").querySelectorAll("[data-sort]").forEach(r=>r.onclick=()=>{
+  state.sort=r.dataset.sort;
+  document.getElementById("sortLabel").textContent=SORTS.find(s=>s[0]===state.sort)[1].split(" —")[0];
+  closeSheet(); render();
+  document.getElementById("sortOpts").querySelectorAll(".tick").forEach(t=>t.innerHTML = t.dataset.k===state.sort?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>':'');
+});
+
+// ---- render grid ----
+const grid = document.getElementById("grid");
+function filtered(){
+  let arr = PRODUCTS.filter(p=>{
+    if(state.cat!=="All" && p.cat!==state.cat) return false;
+    if(state.q){
+      const s=(p.name+" "+p.desc+" "+p.use+" "+p.cat).toLowerCase();
+      if(!s.includes(state.q.toLowerCase())) return false;
+    }
+    return true;
+  });
+  if(state.sort==="plh") arr.sort((a,b)=>unitPrice(a)-unitPrice(b));
+  else if(state.sort==="phl") arr.sort((a,b)=>unitPrice(b)-unitPrice(a));
+  else if(state.sort==="az") arr.sort((a,b)=>a.name.localeCompare(b.name));
+  return arr;
+}
+function render(){
+  const arr = filtered();
+  document.getElementById("resCount").textContent = arr.length;
+  if(!arr.length){
+    grid.style.gridTemplateColumns="1fr";
+    grid.innerHTML=`<div class="empty"><div class="ec"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><b>No catalogues found</b><p>Try another collection or clear your search.</p></div>`;
+    return;
+  }
+  grid.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+  grid.innerHTML = arr.map((p,i)=>{
+    const sel = state.cart[p.id]>0;
+    const qty = state.cart[p.id]||1;
+    const up = unitPrice(p);
+    return `<div class="cardwrap" style="animation-delay:${Math.min(i*22,300)}ms"><div class="card ${sel?'sel':''}" data-id="${p.id}">
+      <div class="toptag">
+        <span class="cat-tag ${p.cat==='Upcoming'?'up':''}">${p.cat==='Upcoming'?'★ '+CAT_SHORT[p.cat]:CAT_SHORT[p.cat]}</span>
+        <span class="selflag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      </div>
+      <h3>${p.name}</h3>
+      <div class="desc">${p.desc||p.use}</div>
+      <div class="meta">
+        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 6H3M21 12H3M21 18H3"/></svg>${p.width||'—'}</span>
+        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h.01M7 12h.01M7 17h.01"/></svg>${p.hsn||'—'}</span>
+      </div>
+      <div class="priceline">
+        <span class="price">${fmt(up)}</span><span class="punit">/catalogue</span>
+      </div>
+      <div class="dp">Fabric rate: <b>₹${p.rrp}</b>/mtr · D.P ₹${p.dp}/mtr</div>
+      <div class="addrow">
+        <button class="addbtn" data-add="${p.id}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>Add
+        </button>
+        <div class="stepper">
+          <button data-dec="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <div class="qty"><b>${qty}</b><small>QTY</small></div>
+          <button data-inc="${p.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+    </div></div>`;
+  }).join("");
+  bindCards();
+}
+function bindCards(){
+  grid.querySelectorAll("[data-add]").forEach(b=>b.onclick=e=>{e.stopPropagation();addItem(+b.dataset.add);});
+  grid.querySelectorAll("[data-inc]").forEach(b=>b.onclick=e=>{e.stopPropagation();changeQty(+b.dataset.inc,1);});
+  grid.querySelectorAll("[data-dec]").forEach(b=>b.onclick=e=>{e.stopPropagation();changeQty(+b.dataset.dec,-1);});
+}
+
+// ---- cart ops ----
+function addItem(id){ state.cart[id]=state.cart[id]||1; refreshCardOnly(id); updateRibbon(true); toast("Added to quote"); }
+function changeQty(id,d){
+  let q=(state.cart[id]||1)+d;
+  if(q<=0){ delete state.cart[id]; } else state.cart[id]=q;
+  refreshCardOnly(id); updateRibbon(); renderLineItems(); computeSummary();
+}
+function refreshCardOnly(id){
+  const card=grid.querySelector(`.card[data-id="${id}"]`); if(!card) return;
+  const sel=state.cart[id]>0;
+  card.classList.toggle("sel",sel);
+  const qb=card.querySelector(".qty b"); if(qb) qb.textContent=state.cart[id]||1;
+}
+
+// ---- ribbon ----
+const ribbon=document.getElementById("ribbon");
+function cartCount(){ return Object.keys(state.cart).length; }
+function subtotal(){ return Object.entries(state.cart).reduce((s,[id,q])=>{const p=PRODUCTS.find(x=>x.id==id);return s+unitPrice(p)*q;},0); }
+let rbAnim;
+function updateRibbon(pulse){
+  const n=cartCount();
+  document.getElementById("rbCount").textContent=n;
+  document.getElementById("rbTotal").textContent=fmt(subtotal());
+  ribbon.classList.toggle("show",n>0);
+  if(pulse){ const ic=ribbon.querySelector(".rb-ic"); ic.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:320}); }
+}
+
+// ---- line items in sheet ----
+const lineItems=document.getElementById("lineItems");
+function renderLineItems(){
+  const ids=Object.keys(state.cart);
+  if(!ids.length){
+    lineItems.innerHTML=`<div class="empty"><div class="ec"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><b>Your quote is empty</b><p>Add catalogues from the collection to build a quote.</p></div>`;
+    document.getElementById("clientField").style.display="none";
+    return;
+  }
+  document.getElementById("clientField").style.display="block";
+  lineItems.innerHTML=ids.map(id=>{
+    const p=PRODUCTS.find(x=>x.id==id); const q=state.cart[id]; const up=unitPrice(p);
+    return `<div class="li">
+      <div class="li-main">
+        <b>${p.name}</b>
+        <small>${p.desc||p.use} · ${p.width||''}</small>
+        <div class="lt">${fmt(up)} × ${q} ${q==1?'catalogue':'catalogues'} = ${fmt(up*q)}</div>
+      </div>
+      <div class="mini-step">
+        <button data-md="${id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <span class="v">${q}</span>
+        <button data-mi="${id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <button class="li-rm" data-rm="${id}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+    </div>`;
+  }).join("");
+  lineItems.querySelectorAll("[data-mi]").forEach(b=>b.onclick=()=>changeQty(+b.dataset.mi,1));
+  lineItems.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>changeQty(+b.dataset.md,-1));
+  lineItems.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{delete state.cart[+b.dataset.rm];refreshCardOnly(+b.dataset.rm);updateRibbon();renderLineItems();computeSummary();});
+}
+
+// ---- discount + summary ----
+function discountAmount(sub){
+  let v=parseFloat(state.discVal)||0; if(v<0)v=0;
+  if(state.discMode==="pct"){ v=Math.min(v,100); return sub*v/100; }
+  return Math.min(v,sub);
+}
+let lastTotal=0;
+function computeSummary(){
+  const sub=subtotal();
+  const disc=discountAmount(sub);
+  const taxable=sub-disc;
+  const gst=state.gst?taxable*0.05:0;
+  const total=taxable+gst;
+  document.getElementById("sumSub").textContent=fmt(sub);
+  const dr=document.getElementById("sumDiscRow");
+  if(disc>0){ dr.style.display="flex";
+    document.getElementById("sumDiscLbl").textContent="Discount"+(state.discMode==="pct"?` (${parseFloat(state.discVal)||0}%)`:"");
+    document.getElementById("sumDisc").textContent="−"+fmt(disc);
+  } else dr.style.display="none";
+  const gr=document.getElementById("sumGstRow");
+  if(state.gst){ gr.style.display="flex"; document.getElementById("sumGst").textContent="+"+fmt(gst); } else gr.style.display="none";
+  // animate total
+  const el=document.getElementById("sumTotal");
+  animateNum(el,lastTotal,total); lastTotal=total;
+  const sp=document.getElementById("savePill");
+  if(disc>0){ sp.style.display="inline-block"; sp.textContent="You save "+fmt(disc); } else sp.style.display="none";
+  const share=document.getElementById("shareWa");
+  share.disabled = cartCount()===0;
+}
+function animateNum(el,from,to){
+  if(from===to){el.textContent=fmt(to);return;}
+  const t0=performance.now(),dur=420;
+  function step(t){const k=Math.min((t-t0)/dur,1);const e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+
+// discount UI
+document.querySelectorAll("#discSeg button").forEach(b=>b.onclick=()=>{
+  state.discMode=b.dataset.mode;
+  document.querySelectorAll("#discSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  document.getElementById("discPfx").textContent=state.discMode==="pct"?"%":"₹";
+  document.getElementById("quickPct").style.display=state.discMode==="pct"?"flex":"none";
+  document.getElementById("discInput").placeholder="0";
+  computeSummary();
+});
+document.getElementById("discInput").addEventListener("input",e=>{state.discVal=e.target.value;computeSummary();});
+document.querySelectorAll("#quickPct button").forEach(b=>b.onclick=()=>{state.discMode="pct";state.discVal=b.dataset.q;document.getElementById("discInput").value=b.dataset.q;document.querySelectorAll('#discSeg button').forEach(x=>x.classList.toggle('on',x.dataset.mode==='pct'));document.getElementById("discPfx").textContent="%";computeSummary();});
+document.getElementById("gstSw").onclick=function(){state.gst=!state.gst;this.classList.toggle("on",state.gst);computeSummary();};
+document.getElementById("clientName").addEventListener("input",e=>state.client=e.target.value);
+
+// ---- sheets ----
+const scrim=document.getElementById("scrim");
+let openSheetEl=null;
+function openSheet(el){ if(openSheetEl)openSheetEl.classList.remove("show"); openSheetEl=el; el.classList.add("show"); scrim.classList.add("show"); document.body.style.overflow="hidden"; }
+function closeSheet(){ if(openSheetEl)openSheetEl.classList.remove("show"); openSheetEl=null; scrim.classList.remove("show"); document.body.style.overflow=""; }
+scrim.onclick=closeSheet;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+document.getElementById("openQuote").onclick=()=>{renderLineItems();computeSummary();openSheet(document.getElementById("quoteSheet"));};
+document.getElementById("sortBtn").onclick=()=>openSheet(document.getElementById("sortSheet"));
+document.getElementById("openSettings").onclick=()=>{
+  document.getElementById("setWa").value=state.wa;
+  document.getElementById("setBrand").value=state.brand;
+  openSheet(document.getElementById("settingsSheet"));
+};
+document.getElementById("clearAll").onclick=()=>{
+  if(!cartCount())return;
+  state.cart={}; render(); updateRibbon(); renderLineItems(); computeSummary(); toast("Quote cleared");
+};
+document.getElementById("saveSettings").onclick=()=>{
+  state.wa=document.getElementById("setWa").value.replace(/[^0-9]/g,"");
+  state.brand=document.getElementById("setBrand").value.trim()||"Designers Resource Textile Pvt. Ltd.";
+  persist(); render(); updateRibbon(); renderLineItems(); computeSummary(); closeSheet(); toast("Settings saved");
+};
+
+// ---- search ----
+const si=document.getElementById("searchInput");
+si.addEventListener("input",e=>{state.q=e.target.value;document.getElementById("searchBox").classList.toggle("has",!!state.q);render();});
+document.getElementById("clearSearch").onclick=()=>{si.value="";state.q="";document.getElementById("searchBox").classList.remove("has");render();si.focus();};
+
+// ---- whatsapp ----
+document.getElementById("shareWa").onclick=()=>{
+  const ids=Object.keys(state.cart); if(!ids.length)return;
+  const sub=subtotal(),disc=discountAmount(sub),taxable=sub-disc,gst=state.gst?taxable*0.05:0,total=taxable+gst;
+  const d=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+  let m=`*${enc(state.brand)}*%0ACollection 2026%0A`;
+  m+=`━━━━━━━━━━━━━━━━━%0A`;
+  if(state.client) m+=`*Client:* ${enc(state.client)}%0A`;
+  m+=`*Date:* ${d}%0A%0A`;
+  m+=`*SELECTION (${ids.length} ${ids.length==1?'item':'items'})*%0A%0A`;
+  ids.forEach((id,i)=>{const p=PRODUCTS.find(x=>x.id==id);const q=state.cart[id];const up=unitPrice(p);
+    m+=`${i+1}. *${enc(p.name)}* — ${enc(p.desc||p.use)}%0A`;
+    m+=`   Width ${p.width||'—'} · Fabric ₹${p.rrp}/mtr%0A`;
+    m+=`   ₹${up.toLocaleString('en-IN')} × ${q} ${q==1?'catalogue':'catalogues'} = *₹${(up*q).toLocaleString('en-IN')}*%0A%0A`;
+  });
+  m+=`━━━━━━━━━━━━━━━━━%0A`;
+  m+=`Subtotal: ₹${Math.round(sub).toLocaleString('en-IN')}%0A`;
+  if(disc>0) m+=`Discount${state.discMode==='pct'?` (${parseFloat(state.discVal)||0}%)`:''}: −₹${Math.round(disc).toLocaleString('en-IN')}%0A`;
+  if(state.gst) m+=`GST (5%): +₹${Math.round(gst).toLocaleString('en-IN')}%0A`;
+  m+=`*GRAND TOTAL: ₹${Math.round(total).toLocaleString('en-IN')}*%0A%0A`;
+  // ----- Terms & Conditions -----
+  m+=`*Note:*%0A`;
+  m+=`1. GST Extra%0A`;
+  m+=`2. Transportation Cost Extra%0A`;
+  m+=`3. For Roll Order Discount @ 10%25%0A`;
+  m+=`4. For Backing Extra Charges @ ₹200/- Per Mtr (Minimum MOQ 5 Mtr For Backing)%0A`;
+  m+=`5. Rebate — We will issue the Credit Note / FOC if the customer achieves 10 times sales of the book value%0A`;
+  m+=`6. Hangers — we can also provide%0A`;
+  m+=`7. Available Shade Cards are on FOC if catalogues purchased%0A`;
+  m+=`8. Payment Terms: 100%25 Payment Before Delivery%0A%0A`;
+  m+=`_Quote built on HaksFurn — designed by Haresh Kawedia_%0A`;
+  m+=`https://qr1.be/P26XZ3`;
+  const base = state.wa ? `https://wa.me/${state.wa}?text=` : `https://wa.me/?text=`;
+  window.open(base+m,"_blank");
+  toast("Opening WhatsApp…");
+};
+function enc(s){return String(s).replace(/&/g,'and').replace(/%/g,'%25');}
+
+// ---- toast ----
+let tT;
+function toast(msg){const t=document.getElementById("toast");document.getElementById("toastMsg").textContent=msg;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),1700);}
+
+// ---- init ----
+function init(){
+  document.getElementById("stTotal").textContent=PRODUCTS.length;
+  const minP=Math.min(...PRODUCTS.map(p=>p.price));
+  document.getElementById("stRange").textContent="₹"+minP.toLocaleString('en-IN')+"+";
+  buildChips(); render(); updateRibbon(); computeSummary();
+}
+init();
+
+// ---- keyboard-aware sheet positioning (Android/iOS) ----
+(function(){
+  if(!window.visualViewport) return;
+  function adj(){
+    const vv=window.visualViewport;
+    const kb=Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--kb', kb+'px');
+  }
+  window.visualViewport.addEventListener('resize', adj);
+  window.visualViewport.addEventListener('scroll', adj);
+  adj();
+})();
+
+// when an input inside a sheet is focused, give it a moment then scroll it into view
+document.addEventListener('focusin', e=>{
+  if(e.target.matches('input,textarea') && e.target.closest('.sheet')){
+    setTimeout(()=>{ try{ e.target.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){ } }, 280);
+  }
+});
+</script>
+</body>
+</html>
