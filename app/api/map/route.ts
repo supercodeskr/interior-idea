@@ -3,60 +3,38 @@ import { NextResponse } from 'next/server';
 export async function POST(req: Request) {
   try {
     const { headers, rows } = await req.json();
-    const apiKey = process.env.GEMINI_API_KEY;
-
-    // Detect Vertical Logic (For fallback since API key is invalid)
+    // Advanced Local Heuristic Algorithm (No AI API Costs)
     const detectVertical = (headers: string[], rows: any[][]) => {
       const text = JSON.stringify(headers) + " " + JSON.stringify(rows);
       const lower = text.toLowerCase();
       
-      if (lower.includes("sofa") || lower.includes("wood") || lower.includes("dining")) return "Furniture";
-      if (lower.includes("chandelier") || lower.includes("lamp") || lower.includes("wattage") || lower.includes("lighting")) return "Lighting";
-      if (lower.includes("wallpaper") || lower.includes("roll") || lower.includes("mural")) return "Wallpaper";
-      return "Textile"; // Default to Textile
+      // Look for strong keyword signals
+      if (lower.match(/sofa|wood|dining|chair|table|cabinet|bed|seating/i)) return "Furniture";
+      if (lower.match(/chandelier|lamp|wattage|lighting|pendant|sconce|bulb|led/i)) return "Lighting";
+      if (lower.match(/wallpaper|roll|mural|wallcovering|pattern|texture/i)) return "Wallpaper";
+      return "Textile"; // Default fallback
     };
 
-    const prompt = `You are an expert data migration assistant for an interior design catalog SaaS.
-I am providing you with a JSON array representing the first 5 rows of a user's uploaded product catalog. 
-Your job is to figure out which column headers in their data correspond to our system's required fields, AND detect the interior design vertical.
+    const vertical = detectVertical(headers, rows);
 
-Our required system fields are: "title", "price", "category".
-Verticals can be: "Textile", "Furniture", "Lighting", "Wallpaper".
+    // Heuristic Column Mapping
+    const findColumn = (patterns: RegExp[]) => {
+      for (const pattern of patterns) {
+        const match = headers.find((h: string) => String(h).match(pattern));
+        if (match) return match;
+      }
+      return null;
+    };
 
-User's Headers: ${JSON.stringify(headers)}
-User's Data: ${JSON.stringify(rows)}
+    const mapping = {
+      title: findColumn([/name/i, /title/i, /collection/i, /fabric/i, /fixture/i, /piece/i, /design/i, /item/i, /product/i]) || headers[0] || null,
+      price: findColumn([/price/i, /cost/i, /rrp/i, /rate/i, /selling/i, /mrp/i, /dp/i]) || headers[1] || null,
+      category: findColumn([/category/i, /type/i, /desc/i, /usage/i, /room/i, /style/i, /collection/i]) || headers[2] || null,
+    };
 
-Respond ONLY with JSON:
-{
-  "mapping": { "title": "...", "price": "...", "category": "..." },
-  "vertical": "..."
-}`;
+    console.log("Executed Local Heuristic Algorithm. Mapped:", mapping);
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" }
-      })
-    });
-
-    if (!response.ok) {
-      console.log("Using smart fallback due to API error...");
-      const vertical = detectVertical(headers, rows);
-      const fallbackMapping = {
-        title: headers.find((h: string) => String(h).match(/name|title|collection|fabric|fixture|piece|design/i)) || null,
-        price: headers.find((h: string) => String(h).match(/price|cost|rrp|rate|selling/i)) || null,
-        category: headers.find((h: string) => String(h).match(/category|type|desc|usage|room|style/i)) || null,
-      };
-      return NextResponse.json({ mapping: fallbackMapping, vertical, note: "Used fallback due to invalid key" });
-    }
-
-    const data = await response.json();
-    const resultText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!resultText) throw new Error("No text returned from AI");
-    
-    return NextResponse.json(JSON.parse(resultText));
+    return NextResponse.json({ mapping, vertical, note: "Used local heuristic algorithm" });
   } catch (error: any) {
     console.error("Server Error:", error);
     
